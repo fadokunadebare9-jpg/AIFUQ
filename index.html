@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AIF UNIQUE CONCEPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <style>
+/* LIGHT MODE - DEFAULT */
+:root {
+  --bg: #f5f5f5;
+  --bg2: #ffffff;
+  --bg3: #eeeeee;
+  --text: #333333;
+  --text2: #555555;
+  --text3: #888888;
+  --nav-bg: rgba(255,255,255,0.95);
+  --card-bg: #f0f0f0;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+/* DARK MODE */
+body.dark {
+  --bg: #0a0a0a;
+  --bg2: #0f0f0f;
+  --bg3: #1a1a1a;
+  --text: #ffffff;
+  --text2: #aaaaaa;
+  --text3: #888888;
+  --nav-bg: rgba(10,10,10,0.95);
+  --card-bg: #141414;
+  --shadow: rgba(0,0,0,0.5);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.4s, color 0.4s;
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92' viewBox='0 0 80 92'%3E%3Cpath d='M40 0 L80 23 L80 69 L40 92 L0 69 L0 23 Z' fill='none' stroke='%23ff8c00' stroke-width='0.4' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 80px 92px;
+  background-repeat: repeat;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+}
+
+.stat h3,
+.contact-card p,
+.footer-contact p {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* GLOW */
+.glow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  animation: floatGlow 8s ease-in-out infinite;
+}
+
+.glow-1 {
+  width: 500px;
+  height: 500px;
+  background: #ff8c00;
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.glow-2 {
+  width: 400px;
+  height: 400px;
+  background: #ff6600;
+  bottom: 20%;
+  right: -100px;
+  animation-delay: 3s;
+}
+
+.glow-3 {
+  width: 300px;
+  height: 300px;
+  background: #004080;
+  top: 50%;
+  left: 40%;
+  animation-delay: 5s;
+}
+
+@keyframes floatGlow {
+  0%   { transform: translateY(0px) scale(1); }
+  50%  { transform: translateY(-40px) scale(1.1); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+nav, .hero, .services, .about, .contact, .form-section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* NAVBAR */
+nav {
+  background-color: var(--nav-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  box-shadow: 0 2px 8px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  color: #ff8c00;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: #ff8c00;
+}
+
+.nav-links a.active {
+  color: #ff8c00;
+  border-bottom: 2px solid #ff8c00;
+  padding-bottom: 3px;
+}
+
+.theme-toggle {
+  margin-left: 25px;
+  background-color: #004080;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Raleway', sans-serif;
+  transition: background-color 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: #ff8c00;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #001f40 0%, #004080 50%, #0a0a0a 100%);
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  color: #ffffff;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #a8c8f0;
+  margin-bottom: 35px;
+}
+
+button {
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #cc7000;
+}
+
+/* SERVICES */
+.services {
+  padding: 70px 40px;
+  text-align: center;
+  background-color: transparent;
+}
+
+.services h2 {
+  font-size: 36px;
+  color: #ff8c00;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  color: var(--text3);
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.service-card {
+  background-color: var(--card-bg);
+  width: 230px;
+  padding: 30px 20px;
+  border-radius: 8px;
+  transition: transform 0.3s;
+  border-bottom: 3px solid #004080;
+}
+
+.service-card:hover {
+  transform: scale(1.05);
+}
+
+.service-icon {
+  font-size: 40px;
+  color: #ff8c00;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  color: #ff8c00;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.service-card p {
+  color: var(--text2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ABOUT */
+.about {
+  padding: 70px 40px;
+  background-color: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  max-width: 550px;
+}
+
+.about-text h2 {
+  font-size: 36px;
+  color: #ff8c00;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--text2);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.about-stats {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background-color: #004080;
+  padding: 30px 25px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.stat h3 {
+  font-size: 36px;
+  color: #ff8c00;
+  margin-bottom: 5px;
+}
+
+.stat p {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* CONTACT */
+.contact {
+  padding: 70px 40px;
+  background: linear-gradient(135deg, #001f40 0%, #004080 100%);
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 36px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.contact .section-subtitle {
+  color: #a8c8f0;
+  margin-bottom: 40px;
+}
+
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.contact-card {
+  background-color: var(--card-bg);
+  padding: 35px 30px;
+  border-radius: 8px;
+  width: 220px;
+  transition: transform 0.3s;
+  border-top: 3px solid #ff8c00;
+}
+
+.contact-card:hover {
+  transform: scale(1.05);
+}
+
+.contact-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.contact-card h3 {
+  color: #ff8c00;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.contact-card p {
+  color: var(--text2);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FORM */
+.form-section {
+  padding: 70px 40px;
+  background-color: transparent;
+  text-align: center;
+}
+
+.form-section h2 {
+  font-size: 36px;
+  color: #ff8c00;
+  margin-bottom: 10px;
+}
+
+.form-card {
+  background-color: var(--card-bg);
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 10px;
+  border-top: 4px solid #ff8c00;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 1px solid #333333;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Raleway', sans-serif;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border: 1px solid #ff8c00;
+}
+
+.form-status {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ff8c00;
+  text-align: center;
+}
+
+/* FOOTER */
+footer {
+  background-color: #080808;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cline x1='0' y1='40' x2='40' y2='0' stroke='%23ff8c00' stroke-width='0.4' opacity='0.12'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+  background-repeat: repeat;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 60px 40px;
+}
+
+.footer-brand h3 {
+  font-size: 20px;
+  color: #ff8c00;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  color: var(--text2);
+  font-size: 14px;
+  max-width: 250px;
+  line-height: 1.8;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: #ff8c00;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+.footer-links a {
+  display: block;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+  color: #ff8c00;
+}
+
+.footer-contact p {
+  color: var(--text2);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #1a1a1a;
+  color: var(--text3);
+  font-size: 13px;
+}
+
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ACTIVE NAV LINK */
+.nav-links a.active {
+  color: #ff8c00;
+  border-bottom: 2px solid #ff8c00;
+  padding-bottom: 3px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .nav-links a {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .services {
+    padding: 50px 20px;
+  }
+
+  .service-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .about {
+    flex-direction: column;
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .about-text {
+    max-width: 100%;
+  }
+
+  .about-stats {
+    justify-content: center;
+  }
+
+  .contact-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .footer-links a {
+    display: inline;
+    margin: 0 8px;
+  }
+}
+     </style>
+    </head>
+    <body>
+       <nav>
+  <div class="nav-logo">AIF Unique Concept</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+     <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+  </div>
+</nav>
+    </nav>
+     <div class="hero" id="home">
+      <h1>Fuelling Nigeria's Future</h1>
+      <p>Reliable supply and distribution of petroleum products across Nigeria</p>
+      <button>Get In Touch</button>
+    </div>
+    <div class="services fade-in" id="services">
+  <div class="service-icon"><i class="fas fa-gas-pump"></i></div>
+  <h3>Petrol & Diesel Supply</h3>
+  <p>Reliable supply of Premium Motor Spirit and Automotive Gas Oil to filling stations and bulk buyers across Nigeria.</p>
+</div>
+
+<div class="service-card">
+  <div class="service-icon"><i class="fas fa-oil-can"></i></div>
+  <h3>Lubricants</h3>
+  <p>Distribution of high quality engine oils and industrial lubricants for vehicles, machinery and equipment.</p>
+</div>
+
+<div class="service-card">
+  <div class="service-icon"><i class="fas fa-fire"></i></div>
+  <h3>Gas Distribution</h3>
+  <p>Safe and efficient supply of Liquefied Petroleum Gas for domestic, commercial and industrial use.</p>
+</div>
+
+<div class="service-card">
+  <div class="service-icon"><i class="fas fa-truck"></i></div>
+  <h3>Bulk Distribution</h3>
+  <p>Large scale petroleum product distribution with our trusted logistics network across all regions of Nigeria.</p>
+</div>
+    <!-- ABOUT -->
+<div class="about fade-in" id="about">
+  <div class="about-text">
+    <h2>Who We Are</h2>
+    <p>AIF Unique Concept is a Nigerian petroleum products company committed to the reliable supply and distribution of fuel, gas and lubricants across the country.</p>
+    <p>We work with filling stations, industries, logistics companies and households to ensure that energy products reach where they are needed — on time and at the right quality.</p>
+    <p>Based in Nigeria, we understand the local market and are built to serve it with integrity and efficiency.</p>
+  </div>
+  <div class="about-stats">
+    <div class="stat">
+      <h3>500+</h3>
+      <p>Clients Served</p>
+    </div>
+    <div class="stat">
+      <h3>25+</h3>
+      <p>States Covered</p>
+    </div>
+    <div class="stat">
+      <h3>15+</h3>
+      <p>Years Experience</p>
+    </div>
+    <!-- CONTACT -->
+<div class="contact fade-in" id="contact">
+  <h2>Get In Touch</h2>
+  <p class="section-subtitle">Reach out to us for orders, partnerships or enquiries</p>
+ <div class="contact-grid">
+<div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <h3>Call Us</h3>
+      <p>08028342888</p>
+      <p>07033373736</p>
+    </div>
+ <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email Us</h3>
+      <p>fadokuntaiwo@gmail.com</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Based in Warri,Delta state</h3>
+      <p>Nigeria</p>
+    </div>
+<!-- CONTACT FORM -->
+<div class="form-section fade-in" id="form">
+  <h2>Send Us A Message</h2>
+  <p class="section-subtitle">Complaints, orders or sponsorship enquiries — we are listening</p>
+
+  <div class="form-card">
+
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="name" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label>Your Email</label>
+      <input type="email" id="email" placeholder="Enter your email address">
+    </div>
+
+    <div class="form-group">
+      <label>Subject</label>
+      <select id="subject">
+        <option value="">-- Select a subject --</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Sponsorship">Sponsorship</option>
+        <option value="Order Enquiry">Order Enquiry</option>
+        <option value="General Enquiry">General Enquiry</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message here..."></textarea>
+    </div>
+
+    <button onclick="sendMessage()">Send Message 📨</button>
+    <p class="form-status" id="form-status"></p>
+
+  </div>
+    <footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>AIF Unique Concept</h3>
+      <p>Fuelling Nigeria's Future with reliability, integrity and efficiency.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>📞 08028342888</p>
+      <p>📞 07033373736</p>
+      <p>📧 fadokuntaiwo@gmail.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AIF Unique Concept. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+  // FADE IN ON SCROLL
+  const sections = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  });
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+  // ACTIVE NAV LINK ON SCROLL
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const allSections = document.querySelectorAll('#home, #services, #about, #contact');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    allSections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // DARK / LIGHT MODE TOGGLE
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+    const btn = document.querySelector('.theme-toggle');
+    if (document.body.classList.contains('dark')) {
+      btn.textContent = '☀️ Light';
+    } else {
+      btn.textContent = '🌙 Dark';
+    }
+  }
+  // CONTACT FORM
+function sendMessage() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value.trim();
+  const status = document.getElementById('form-status');
+
+  if (!name || !email || !subject || !message) {
+    status.style.color = 'red';
+    status.textContent = '⚠️ Please fill in all fields before sending.';
+    return;
+  }
+
+  const mailtoLink = `mailto:fadokuntaiwo@gmail.com?subject=${subject} from ${name}&body=Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
+  window.location.href = mailtoLink;
+
+  status.style.color = '#ff8c00';
+  status.textContent = '✅ Opening your email app to send the message...';
+}
+</script>
+
+</body>
+</body>
+</html>
